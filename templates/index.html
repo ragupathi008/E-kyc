@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Video KYC Verification</title>
+<link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">KYC</span>
+      <span class="brand-name">Video KYC Verification</span>
+    </div>
+    <button id="darkModeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap" style="display:none;">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">Step 1 of 12</div>
+  </div>
+
+  <main class="wizard" id="wizard">
+
+    <!-- Step 0: Landing -->
+    <section class="step active" data-step="landing">
+      <div class="card intro-card">
+        <h1>Welcome to Video KYC Verification</h1>
+        <p class="lead">
+          This guided process will verify your identity using your webcam.
+          You'll enter your personal details and capture a live photo along
+          with your Aadhaar, PAN, and Ration Card. A co-applicant will
+          complete the same steps.
+        </p>
+        <ul class="checklist">
+          <li>✔️ Have your Aadhaar, PAN, and Ration Card ready</li>
+          <li>✔️ Ensure good lighting and a working camera</li>
+          <li>✔️ Takes about 5–10 minutes to complete</li>
+        </ul>
+        <button class="btn btn-primary" id="startBtn">Start Verification</button>
+      </div>
+    </section>
+
+    <!-- Step 1: Personal Details -->
+    <section class="step" data-step="personal-details">
+      <div class="card">
+        <h2>Personal Details</h2>
+        <p class="muted">Please enter your details exactly as they appear on your documents.</p>
+        <form id="personalForm" novalidate>
+          <label>Full Name
+            <input type="text" name="full_name" id="pd_name" placeholder="e.g. Priya Sharma" autocomplete="name" />
+            <span class="error-msg" id="pd_name_err"></span>
+          </label>
+          <label>Date of Birth
+            <input type="date" name="dob" id="pd_dob" />
+            <span class="error-msg" id="pd_dob_err"></span>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-back>Back</button>
+            <button type="submit" class="btn btn-primary">Continue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 2: Applicant Face -->
+    <section class="step" data-step="applicant_face" data-camera-step="applicant_face" data-doc-label="your face">
+      <div class="card camera-card">
+        <h2>Live Face Verification</h2>
+        <ul class="instructions">
+          <li>Look directly into the camera</li>
+          <li>Ensure your face is clearly visible</li>
+          <li>Maintain adequate lighting</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: Applicant Aadhaar -->
+    <section class="step" data-step="applicant_aadhaar" data-camera-step="applicant_aadhaar" data-doc-label="your Aadhaar card">
+      <div class="card camera-card">
+        <h2>Aadhaar Card Verification</h2>
+        <ul class="instructions">
+          <li>Hold your Aadhaar card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+          <li>Avoid glare and shadows</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 4: Applicant PAN -->
+    <section class="step" data-step="applicant_pan" data-camera-step="applicant_pan" data-doc-label="your PAN card">
+      <div class="card camera-card">
+        <h2>PAN Card Verification</h2>
+        <ul class="instructions">
+          <li>Hold your PAN card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 5: Applicant Ration Card -->
+    <section class="step" data-step="applicant_ration" data-camera-step="applicant_ration" data-doc-label="your Ration Card">
+      <div class="card camera-card">
+        <h2>Ration Card Verification</h2>
+        <ul class="instructions">
+          <li>Hold your Ration Card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 6: Co-Applicant Details -->
+    <section class="step" data-step="co-details">
+      <div class="card">
+        <h2>Co-Applicant Details</h2>
+        <p class="muted">Now let's capture details for the co-applicant.</p>
+        <form id="coForm" novalidate>
+          <label>Co-Applicant Full Name
+            <input type="text" name="full_name" id="co_name" placeholder="e.g. Rahul Verma" />
+            <span class="error-msg" id="co_name_err"></span>
+          </label>
+          <label>Date of Birth
+            <input type="date" name="dob" id="co_dob" />
+            <span class="error-msg" id="co_dob_err"></span>
+          </label>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" data-back>Back</button>
+            <button type="submit" class="btn btn-primary">Continue</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Step 7: Co Face -->
+    <section class="step" data-step="co_face" data-camera-step="co_face" data-doc-label="co-applicant's face">
+      <div class="card camera-card">
+        <h2>Co-Applicant Face Verification</h2>
+        <ul class="instructions">
+          <li>Ask the co-applicant to look directly into the camera</li>
+          <li>Ensure their face is clearly visible</li>
+          <li>Maintain adequate lighting</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 8: Co Aadhaar -->
+    <section class="step" data-step="co_aadhaar" data-camera-step="co_aadhaar" data-doc-label="co-applicant's Aadhaar card">
+      <div class="card camera-card">
+        <h2>Co-Applicant Aadhaar Verification</h2>
+        <ul class="instructions">
+          <li>Hold the Aadhaar card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 9: Co PAN -->
+    <section class="step" data-step="co_pan" data-camera-step="co_pan" data-doc-label="co-applicant's PAN card">
+      <div class="card camera-card">
+        <h2>Co-Applicant PAN Card Verification</h2>
+        <ul class="instructions">
+          <li>Hold the PAN card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 10: Co Ration -->
+    <section class="step" data-step="co_ration" data-camera-step="co_ration" data-doc-label="co-applicant's Ration Card">
+      <div class="card camera-card">
+        <h2>Co-Applicant Ration Card Verification</h2>
+        <ul class="instructions">
+          <li>Hold the Ration Card steady, facing the camera</li>
+          <li>Make sure all text is readable</li>
+        </ul>
+        <div class="camera-box" data-role="camera-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" data-camera-continue disabled>Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 11: Review -->
+    <section class="step" data-step="review">
+      <div class="card review-card">
+        <h2>Review Your Application</h2>
+        <p class="muted">Please review all details before submitting.</p>
+        <div class="review-grid" id="reviewGrid"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" data-back>Back</button>
+          <button type="button" class="btn btn-primary" id="submitBtn">Submit Application</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 12: Success -->
+    <section class="step" data-step="success">
+      <div class="card success-card">
+        <div class="success-icon">✅</div>
+        <h1>Video KYC Verification Completed Successfully.</h1>
+        <p class="muted">All your information has been saved. Thank you.</p>
+        <button class="btn btn-primary" id="restartBtn">Start a New Application</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
